@@ -25,6 +25,10 @@ def run_game():
         gf.check_events(ai_settings, screen, ship, bullets)
         ship.update()
         bullets.update()
+
+        # 删除已消失的子弹
+        gf.update_bullets(bullets)
+
         gf.update_screen(ai_settings, screen, ship, bullets)
 
 
