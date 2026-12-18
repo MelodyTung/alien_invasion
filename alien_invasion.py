@@ -20,7 +20,7 @@ def run_game():
     bullets = Group()
     aliens = Group()
 
-    # 创建外星人群
+    # 创建外星人,群
     gf.create_fleet(ai_settings, screen, ship, aliens)
 
     # 开始游戏主循环
@@ -28,13 +28,10 @@ def run_game():
         # 监视键盘和鼠标事件
         gf.check_events(ai_settings, screen, ship, bullets)
         ship.update()
-        
-
         # 删除已消失的子弹
-        gf.update_bullets(bullets)
-        gf.update_aliens(aliens)
+        gf.update_bullets(ai_settings, screen, ship, aliens, bullets)
+        gf.update_aliens(ai_settings, aliens)
         gf.update_screen(ai_settings, screen, ship, aliens, bullets)
-        
 
 
 run_game()

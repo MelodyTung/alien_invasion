@@ -13,10 +13,16 @@ class Settings:
 
         self.bullet_speed_factor = 1
         self.bullet_width = 3
+        # self.bullet_width = 300
         self.bullet_height = 15
         self.bullet_color = 60, 60, 60
         self.bullets_allowed = 3
 
         # alien
-        self.alien_speed_fator = 1
-        
+        self.alien_speed_factor = 1
+        self.fleet_drop_speed =5 
+        # fleet_direction为1表示向->移动, -1 表示向<-移动
+        self.fleet_direction = 1
+
+
+

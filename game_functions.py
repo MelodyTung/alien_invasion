@@ -10,12 +10,13 @@ def get_number_alien_x(ai_settings, alien_width):
     number_alien_x = int(available_space_x / (2 * alien_width))
     return number_alien_x
 
+
 def get_number_rows(ai_settings, ship_height, alien_height):
     """计算屏幕可以容纳多少外星人"""
-    available_space_y = (ai_settings.screen_height - 
-                            (3 * alien_height) - ship_height)
+    available_space_y = ai_settings.screen_height - (3 * alien_height) - ship_height
     num_rows = int(available_space_y / (2 * alien_height))
     return num_rows
+
 
 def create_alien(ai_settings, screen, aliens, alien_number, row_number):
     """创建一个外星人并将其放在当前行"""
@@ -34,7 +35,7 @@ def create_fleet(ai_settings, screen, ship, aliens):
     alien = Alien(ai_settings, screen)
     number_aliens_x = get_number_alien_x(ai_settings, alien.rect.width)
     number_rows = get_number_rows(ai_settings, ship.rect.height, alien.rect.height)
-    
+
     """创建外星人群"""
     # 创建一个外星人, 并计算每行可容纳多少外星人
     alien = Alien(ai_settings, screen)
@@ -101,20 +102,45 @@ def update_screen(ai_settings, screen, ship, aliens, bullets):
     pygame.display.flip()
 
 
-def update_bullets(bullets):
+def update_bullets(ai_settings,screen, ship, aliens, bullets):
     """更新子弹的位置, 并删除已消失的子弹"""
     # 更新子弹的位置
     bullets.update()
 
     # 删除已消失的子弹
     for bullet in bullets.copy():
-        if bullet.rect.bottom <= 0:
+        if bullet.rect.bottom <= -1:
             bullets.remove(bullet)
+    # 检查是否有子弹击中了外星人
+    # 如果是这样, 就删除相应的子弹和外星人
+    collisions = pygame.sprite.groupcollide(bullets, aliens, True, True)
 
-def update_aliens(aliens):
-    """更新外星人中所有外星人的位置"""
+    if len(aliens) == 0:
+        # 删除现有的子弹并新一群外星人
+        bullets.empty()
+        create_fleet(ai_settings, screen, ship, aliens)
+
+        
+def check_fleet_edge(ai_settings, aliens):
+    """有外星人到达边缘时采取相应的措施"""
+    for alien in aliens.sprites():
+        if alien.check_edges():
+            change_fleet_direction(ai_settings, aliens)
+            break
+
+
+def change_fleet_direction(ai_settings, aliens):
+    """将整群外星人下移, 并改变他们的方向"""
+    for alien in aliens.sprites():
+        alien.rect.y += ai_settings.fleet_drop_speed
+    ai_settings.fleet_direction *= -1
+
+
+def update_aliens(ai_settings, aliens):
+    """
+    检查是否有外星人位于屏幕边缘, 并更新整群外星人的位置
+    """
+    check_fleet_edge(ai_settings, aliens)
     aliens.update()
 
-
-    
 
