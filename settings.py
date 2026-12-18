@@ -9,9 +9,10 @@ class Settings:
         self.bg_color = (230, 230, 230)
         # self.bg_color = (0, 0, 255)
         self.ship_speed_factor = 1.5
+        self.ship_limit = 3
         # add shooting features
 
-        self.bullet_speed_factor = 1
+        self.bullet_speed_factor = 3
         self.bullet_width = 3
         # self.bullet_width = 300
         self.bullet_height = 15
