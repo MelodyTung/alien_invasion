@@ -11,7 +11,8 @@ class Button:
         self.width, self.height = 200, 50
         self.button_color = (0, 255, 0)
         self.text_color = (255, 255, 255)
-        self.font = pygame.font.SysFont(None, 48)
+        # SysFont 会扫描 Windows 字体注册表, 遇到非字符串值会崩; 用内置字体更稳
+        self.font = pygame.font.Font(None, 48)
 
         # 创建按钮的rect对象, 并使其居中
         self.rect = pygame.Rect(0, 0, self.width, self.height)
@@ -27,4 +28,7 @@ class Button:
         self.msg_image_rect = self.msg_image.get_rect()
         self.msg_image_rect.center = self.rect.center
 
-        
+    def draw_button(self):
+        # 绘制一个用颜色填充的按钮, 再绘制文本
+        self.screen.fill(self.button_color, self.rect)
+        self.screen.blit(self.msg_image, self.msg_image_rect)
