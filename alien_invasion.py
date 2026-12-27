@@ -1,9 +1,12 @@
-from settings import Settings
 import pygame
-from ship import Ship
-import game_functions as gf
 from pygame.sprite import Group
+
+import game_functions as gf
+from button import Button
 from game_stats import GameStats
+from settings import Settings
+from ship import Ship
+
 
 def run_game():
     # 初始化游戏并创建一个屏幕对象
@@ -36,7 +39,7 @@ def run_game():
             # 删除已消失的子弹
             gf.update_bullets(ai_settings, screen, ship, aliens, bullets)
             gf.update_aliens(ai_settings, stats, screen, ship, aliens, bullets)
-        
+
         gf.update_screen(ai_settings, screen, ship, aliens, bullets)
 
 
