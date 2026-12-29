@@ -101,20 +101,24 @@ def check_events(ai_settings, screen, stats, play_button, ship, aliens, bullets)
             )
 
 
-def check_play_button(
-    ai_setting, screen, stats, play_button, ship, aliens, bullets, mouse_x, mouse_y
-):
+def check_play_button(ai_settings, screen, stats, sb, play_button, ship,
+                      aliens, bullets, mouse_x, mouse_y):
     """在玩家单击Play按钮时开始新游戏"""
     button_clicked = play_button.rect.collidepoint(mouse_x, mouse_y)
     if button_clicked and not stats.game_active:
         # 重置游戏设置
-        ai_setting.initialize_dynamic_settings()
+        ai_settings.initialize_dynamic_settings()
 
         # 隐藏光标
         pygame.mouse.set_visible(False)
         # 重置游戏统计信息
         stats.reset_stats()
         stats.game_active = True
+
+        # 重置记分牌图像
+        sb.prep_score()
+        sb.prep_high_score()
+        sb.prep_level()
 
         # 清空外星人列表和子弹列表
         aliens.empty()
@@ -172,14 +176,21 @@ def check_bullet_alien_collisions(
 
     if collisions:
         for aliens in collisions.values():
+            
             stats.score += ai_settings.alien_points * len(aliens)
             sb.prep_score()
         check_high_score(stats, sb)
 
     if len(aliens) == 0:
         # 删除现有的子弹并新一群外星人
+        # 如果整群外星人都被消灭, 就提高一个等级
         bullets.empty()
         ai_settings.increase_speed()
+
+        # 提高等级
+        stats.level += 1
+        sb.prep_level()
+
         create_fleet(ai_settings, screen, ship, aliens)
 
 
