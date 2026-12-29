@@ -121,7 +121,7 @@ def check_play_button(
         sb.prep_score()
         sb.prep_high_score()
         sb.prep_level()
-        sb.prep_ship()
+        sb.prep_ships()
 
         # 清空外星人列表和子弹列表
         aliens.empty()
